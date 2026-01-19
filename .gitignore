@@ -1,2 +1,18 @@
 
 .DS_Store
+
+.venv/
+
+.venv/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Local data
+*.db
+.env
