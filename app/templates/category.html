@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-semibold">Category: {{ category }}</h1>
+
+<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for skill in skills %}
+    {% include "partials/skill_card.html" %}
+  {% else %}
+    <p class="text-slate-600">No skills in this category.</p>
+  {% endfor %}
+</div>
+{% endblock %}

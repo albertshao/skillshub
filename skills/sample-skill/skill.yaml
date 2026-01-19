@@ -1,0 +1,22 @@
+skill_name: Jira Ticket Summarization
+skill_id: jira_ticket_summarization
+category: Technology
+status: Production
+
+description: Summarize and analyze Jira tickets for operational awareness.
+inputs:
+  - Jira ticket ID
+outputs:
+  - Summary
+  - Key risks
+  - Suggested next actions
+
+tags:
+  - summarization
+  - jira
+
+owner:
+  team: AI Platform
+
+version: 1.0.0
+last_updated: 2026-01-18

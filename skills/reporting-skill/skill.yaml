@@ -1,0 +1,20 @@
+skill_name: Weekly Risk Reporting
+skill_id: weekly_risk_reporting
+category: Risk
+status: Pilot
+
+description: Compile weekly risk status into a concise report.
+inputs:
+  - Reporting period
+outputs:
+  - Risk report
+
+tags:
+  - reporting
+  - risk
+
+owner:
+  team: Risk Ops
+
+version: 0.9.0
+last_updated: 2026-01-10
