@@ -1,0 +1,23 @@
+skill_name: "Claude Code Terminal Title"
+skill_id: "claude_code_terminal_title"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Set a dynamic terminal title so each Claude Code window is easy to track."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/bluzername/claude-code-terminal-title"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

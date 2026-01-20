@@ -1,0 +1,23 @@
+skill_name: "Connect"
+skill_id: "connect"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Connect Claude to apps to send emails, create issues, post messages, and update databases."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/connect"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

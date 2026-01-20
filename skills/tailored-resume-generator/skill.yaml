@@ -1,0 +1,23 @@
+skill_name: "Tailored Resume Generator"
+skill_id: "tailored_resume_generator"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Generate tailored resumes from job descriptions to highlight relevant experience."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/tailored-resume-generator"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

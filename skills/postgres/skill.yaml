@@ -1,0 +1,23 @@
+skill_name: "Postgres"
+skill_id: "postgres"
+category: "Data & Analysis"
+status: "Experimental"
+
+description: "Execute safe read-only SQL queries against PostgreSQL with defense-in-depth safeguards."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "data-and-analysis"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/sanjay3290/ai-skills/tree/main/skills/postgres"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

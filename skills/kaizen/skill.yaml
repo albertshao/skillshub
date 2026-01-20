@@ -1,0 +1,23 @@
+skill_name: "Kaizen"
+skill_id: "kaizen"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Apply continuous improvement methods with Lean-inspired analysis."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/kaizen/skills/kaizen"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

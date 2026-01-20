@@ -1,0 +1,23 @@
+skill_name: "Family History Research"
+skill_id: "family_history_research"
+category: "Communication & Writing"
+status: "Experimental"
+
+description: "Plan genealogy and family history research projects."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "communication-and-writing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/emaynard/claude-family-history-research-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

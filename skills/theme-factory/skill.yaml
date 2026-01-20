@@ -1,0 +1,23 @@
+skill_name: "Theme Factory"
+skill_id: "theme_factory"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Apply font and color themes to slides, docs, reports, and HTML artifacts."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/theme-factory"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

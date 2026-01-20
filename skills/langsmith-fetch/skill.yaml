@@ -1,0 +1,23 @@
+skill_name: "LangSmith Fetch"
+skill_id: "langsmith_fetch"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Fetch and analyze LangSmith traces for LangChain and LangGraph debugging."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/langsmith-fetch"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

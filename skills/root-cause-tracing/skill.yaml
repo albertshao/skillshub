@@ -1,0 +1,23 @@
+skill_name: "Root Cause Tracing"
+skill_id: "root_cause_tracing"
+category: "Data & Analysis"
+status: "Experimental"
+
+description: "Trace errors through execution paths to find the original trigger."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "data-and-analysis"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/obra/superpowers/tree/main/skills/root-cause-tracing"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

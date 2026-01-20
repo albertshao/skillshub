@@ -1,0 +1,23 @@
+skill_name: "Git Pushing"
+skill_id: "git_pushing"
+category: "Collaboration & Project Management"
+status: "Experimental"
+
+description: "Automate git operations and repository interactions."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "collaboration-and-project-management"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/mhattingpete/claude-skills-marketplace/tree/main/engineering-workflow-plugin/skills/git-pushing"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

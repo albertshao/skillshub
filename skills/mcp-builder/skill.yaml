@@ -1,0 +1,23 @@
+skill_name: "MCP Builder"
+skill_id: "mcp_builder"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Guide creation of high-quality MCP servers for integrating external APIs and services."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/mcp-builder"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

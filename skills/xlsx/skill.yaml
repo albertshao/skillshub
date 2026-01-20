@@ -1,0 +1,23 @@
+skill_name: "XLSX"
+skill_id: "xlsx"
+category: "Document Processing"
+status: "Experimental"
+
+description: "Spreadsheet manipulation with formulas, charts, and data transformations."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "document-processing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

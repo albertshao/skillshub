@@ -1,0 +1,23 @@
+skill_name: "File Organizer"
+skill_id: "file_organizer"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Organize files by context, find duplicates, and suggest better structures."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/file-organizer"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

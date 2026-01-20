@@ -1,0 +1,23 @@
+skill_name: "Threat Hunting with Sigma Rules"
+skill_id: "threat_hunting_with_sigma_rules"
+category: "Security & Systems"
+status: "Experimental"
+
+description: "Use Sigma detection rules to hunt for threats and analyze security events."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "security-and-systems"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/jthack/threat-hunting-with-sigma-rules-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -3,27 +3,980 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ title or "Skills Hub" }}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>{{ title or "HSBC Internal SKills Hub" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hsbc-red: #db0011;
+      --hsbc-red-dark: #a9000d;
+      --hsbc-black: #141414;
+      --hsbc-charcoal: #2b2b2b;
+      --hsbc-gray: #6b6f76;
+      --hsbc-slate: #3a3f45;
+      --hsbc-light: #e7e7ea;
+      --hsbc-soft: #f6f7f9;
+      --hsbc-ivory: #f9f6f2;
+      --hsbc-pearl: #f3f4f7;
+      --hsbc-white: #ffffff;
+      --status-draft: #98a2b3;
+      --status-experimental: #f4b000;
+      --status-pilot: #3a76f0;
+      --status-production: #0f8b5f;
+      --status-deprecated: #8b8d91;
+      --shadow-soft: 0 18px 40px rgba(20, 20, 20, 0.08);
+      --shadow-card: 0 12px 28px rgba(20, 20, 20, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      color: var(--hsbc-charcoal);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 28px 80px;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #f3f5f8 100%);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(219, 0, 17, 0.08), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--hsbc-black);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--hsbc-gray);
+      max-width: 360px;
+    }
+
+    .header-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f6fa 100%);
+      border-radius: 999px;
+      padding: 6px 8px 6px 16px;
+      border: 1px solid var(--hsbc-light);
+      min-width: 0;
+      width: 100%;
+      box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.02);
+    }
+
+    .search-form input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      flex: 1;
+      background: transparent;
+      color: var(--hsbc-charcoal);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--hsbc-red);
+      color: var(--hsbc-white);
+      box-shadow: 0 6px 12px rgba(219, 0, 17, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--hsbc-red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffffff 0%, #f2f3f7 100%);
+      color: var(--hsbc-charcoal);
+      border: 1px solid var(--hsbc-light);
+    }
+
+    .section {
+      margin-top: 28px;
+      animation: rise 0.45s ease both;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--hsbc-black);
+      margin: 0;
+    }
+
+    .page-meta {
+      font-size: 13px;
+      color: var(--hsbc-gray);
+      margin-top: 6px;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--hsbc-white);
+      border-radius: 14px;
+      padding: 14px 18px;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: var(--shadow-card);
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--hsbc-light);
+      background: var(--hsbc-white);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hsbc-charcoal);
+    }
+
+    .filter-chip.active {
+      background: rgba(219, 0, 17, 0.1);
+      border-color: rgba(219, 0, 17, 0.25);
+      color: var(--hsbc-red-dark);
+    }
+
+    .stat {
+      font-size: 13px;
+      color: var(--hsbc-gray);
+    }
+
+    .stat strong {
+      color: var(--hsbc-black);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 10px 20px rgba(20, 20, 20, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 210px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(219, 0, 17, 0.12);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(20, 20, 20, 0.12);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--hsbc-black);
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--hsbc-charcoal);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .card-footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--hsbc-slate);
+    }
+
+    .card-meta-star {
+      color: var(--hsbc-black);
+    }
+
+    .card-meta-star .star-icon {
+      color: #f4b000;
+    }
+
+    .card-meta svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .card-source {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hsbc-gray);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-source:hover {
+      color: var(--hsbc-red-dark);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--hsbc-white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge[data-status="Draft"] { background: var(--status-draft); }
+    .badge[data-status="Experimental"] { background: var(--status-experimental); color: #2f2f2f; }
+    .badge[data-status="Pilot"] { background: var(--status-pilot); }
+    .badge[data-status="Production"] { background: var(--status-production); }
+    .badge[data-status="Deprecated"] { background: var(--status-deprecated); }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f2f5;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      color: var(--hsbc-charcoal);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .layout-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1.2fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--hsbc-soft);
+      font-size: 12px;
+      color: var(--hsbc-charcoal);
+    }
+
+    .list-item strong {
+      font-size: 12px;
+      color: var(--hsbc-black);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 10px 20px rgba(20, 20, 20, 0.08);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--hsbc-black);
+    }
+
+    pre {
+      background: #1f2328;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+
+    /* Hero Section Styles */
+    .hero-section {
+      background:
+        radial-gradient(circle at top left, rgba(219, 0, 17, 0.14), transparent 55%),
+        linear-gradient(135deg, #ffffff 0%, #eef1f6 100%);
+      border-radius: 20px;
+      padding: 48px 40px;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: 0 24px 52px rgba(20, 20, 20, 0.12);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--hsbc-red) 0%, #ff4d5e 100%);
+    }
+
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(219, 0, 17, 0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--hsbc-black);
+      margin: 0 0 12px 0;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--hsbc-gray);
+      margin: 0 0 36px 0;
+      max-width: 600px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5f8 100%);
+      border-radius: 14px;
+      border: 1px solid rgba(20, 20, 20, 0.05);
+      box-shadow: 0 10px 18px rgba(20, 20, 20, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-stat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.1);
+    }
+
+    .hero-stat-icon {
+      width: 40px;
+      height: 40px;
+      color: var(--hsbc-red);
+      flex-shrink: 0;
+    }
+
+    .hero-stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--hsbc-black);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--hsbc-gray);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-panel {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f5f8 100%);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 16px 28px rgba(20, 20, 20, 0.08);
+      display: grid;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .search-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--hsbc-red), #ff6b6b);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .search-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-actions .search-form {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-actions .btn-secondary {
+      white-space: nowrap;
+    }
+
+    .category-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .category-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--hsbc-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--hsbc-gray);
+      margin-left: 6px;
+    }
+
+    .skills-section {
+      margin-top: 26px;
+    }
+
+    .skills-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--hsbc-black);
+      margin: 0;
+    }
+
+    .skills-meta {
+      font-size: 13px;
+      color: var(--hsbc-gray);
+    }
+
+    .pagination {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page-btn {
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hsbc-charcoal);
+      transition: all 0.2s ease;
+    }
+
+    .page-btn:hover {
+      background: #f4f5f8;
+      border-color: rgba(219, 0, 17, 0.2);
+      color: var(--hsbc-red-dark);
+    }
+
+    .page-btn.active {
+      background: rgba(219, 0, 17, 0.12);
+      border-color: rgba(219, 0, 17, 0.3);
+      color: var(--hsbc-red-dark);
+    }
+
+    .page-btn[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hsbc-disclaimer {
+      margin-top: 48px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: 0 10px 18px rgba(20, 20, 20, 0.06);
+      font-size: 12px;
+      color: var(--hsbc-gray);
+      line-height: 1.6;
+    }
+
+    .hsbc-disclaimer strong {
+      color: var(--hsbc-black);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hsbc-disclaimer a {
+      color: var(--hsbc-red-dark);
+      font-weight: 600;
+    }
+
+    /* Filters Section */
+    .filters-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--hsbc-white);
+      border-radius: 14px;
+      padding: 16px 20px;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-meta {
+      font-size: 13px;
+      color: var(--hsbc-gray);
+      font-weight: 500;
+    }
+
+    .filter-meta span {
+      color: var(--hsbc-black);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--hsbc-light);
+      background: var(--hsbc-white);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hsbc-charcoal);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      background: var(--hsbc-soft);
+      border-color: rgba(219, 0, 17, 0.15);
+    }
+
+    .filter-chip.active {
+      background: rgba(219, 0, 17, 0.1);
+      border-color: rgba(219, 0, 17, 0.3);
+      color: var(--hsbc-red-dark);
+    }
+
+    /* Enhanced Card Styles */
+    .skill-card-wrapper {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+    }
+
+    .skill-card-wrapper[style*="display: none"] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 10px 20px rgba(20, 20, 20, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 210px;
+      height: 100%;
+      width: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 2px solid rgba(219, 0, 17, 0.15);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(20, 20, 20, 0.14);
+      border-color: rgba(219, 0, 17, 0.1);
+    }
+
+    .card:focus-within {
+      outline: 2px solid var(--hsbc-red);
+      outline-offset: 2px;
+    }
+
+    /* Button Outline Style */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hsbc-light);
+      background: var(--hsbc-white);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--hsbc-charcoal);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(219, 0, 17, 0.08);
+      border-color: rgba(219, 0, 17, 0.25);
+      color: var(--hsbc-red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(20, 20, 20, 0.08);
+    }
+
+    .btn-outline:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline:focus {
+      outline: 2px solid var(--hsbc-red);
+      outline-offset: 2px;
+    }
+
+    /* Enhanced Button Styles */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--hsbc-red);
+      color: var(--hsbc-white);
+      box-shadow: 0 6px 12px rgba(219, 0, 17, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--hsbc-red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(219, 0, 17, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffffff 0%, #f2f3f7 100%);
+      color: var(--hsbc-charcoal);
+      border: 1px solid var(--hsbc-light);
+      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.06);
+    }
+
+    .btn-secondary:hover {
+      background: var(--hsbc-soft);
+      border-color: rgba(219, 0, 17, 0.2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(20, 20, 20, 0.1);
+    }
+
+    /* Enhanced Sidebar Panels */
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f7f8fb 100%);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 10px 20px rgba(20, 20, 20, 0.08);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .panel:hover {
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.1);
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--hsbc-soft);
+      font-size: 12px;
+      color: var(--hsbc-charcoal);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .list-item:hover {
+      background: rgba(219, 0, 17, 0.08);
+      color: var(--hsbc-red-dark);
+      transform: translateX(4px);
+    }
+
+    .list-item strong {
+      font-size: 13px;
+      color: var(--hsbc-black);
+      font-weight: 700;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #f1f2f5;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      color: var(--hsbc-charcoal);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: rgba(219, 0, 17, 0.1);
+      color: var(--hsbc-red-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Enhanced Badge Styles */
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      color: var(--hsbc-white);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        grid-template-columns: 1fr;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+      }
+
+      .search-form {
+        width: 100%;
+      }
+
+      .layout,
+      .layout-wide {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-  <header class="border-b border-slate-200 bg-white">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="{{ url_for('main.catalog') }}" class="text-xl font-semibold tracking-tight">Skills Hub</a>
-      <form action="{{ url_for('main.search') }}" method="get" class="flex gap-2">
-        <input
-          type="search"
-          name="q"
-          value="{{ request.args.get('q', '') }}"
-          placeholder="Search skills"
-          class="w-56 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-600 focus:outline-none"
-        />
-        <button class="rounded-md bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Search</button>
-      </form>
-    </div>
-  </header>
-  <main class="mx-auto max-w-6xl px-6 py-8">
+<body>
+  <div class="page">
     {% block content %}{% endblock %}
-  </main>
+    <div id="disclaimer" class="hsbc-disclaimer">
+      <p><strong style="display:block;">Disclaimer:</strong>
+        Skillshub is an experimental, volunteer-driven project initiated by members of the AANCC community. All services are deployed on HSBC’s internal open platforms and may be subject to interruptions or limited availability; the stability and availability of MCP servers cannot be guaranteed. Please refrain from using restricted or highly restricted data. AANCC reserves the right of final interpretation for all aspects of this project. For questions or concerns, please contact: <a href="mailto:aancc@hsbc.com.cn">aancc@hsbc.com.cn</a>.
+      </p>
+    </div>
+  </div>
 </body>
 </html>

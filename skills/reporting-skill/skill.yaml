@@ -16,5 +16,9 @@ tags:
 owner:
   team: Risk Ops
 
+repo:
+  url: https://github.com/albertshao/skillshub.git
+  internal: true
+
 version: 0.9.0
 last_updated: 2026-01-10

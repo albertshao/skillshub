@@ -1,0 +1,23 @@
+skill_name: "Move Code Quality Skill"
+skill_id: "move_code_quality_skill"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Analyze Move language packages against the Move Book code quality checklist."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/1NickPappas/move-code-quality-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

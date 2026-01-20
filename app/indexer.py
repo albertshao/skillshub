@@ -1,6 +1,12 @@
 from dataclasses import dataclass
+from datetime import datetime, timedelta
+import json
+import os
 from pathlib import Path
 from typing import List, Optional
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 import yaml
 from sqlalchemy import text
@@ -26,6 +32,9 @@ class SkillRecord:
     last_updated: str
     tags: str
     content: str
+    examples: str
+    is_internal: bool
+    github_url: str
     path: str
 
 
@@ -50,6 +59,7 @@ def _validate_status(status: str) -> str:
 def parse_skill_dir(skill_dir: Path) -> Optional[SkillRecord]:
     skill_yaml = skill_dir / "skill.yaml"
     readme = skill_dir / "README.md"
+    example = skill_dir / "examples" / "example.md"
 
     if not skill_yaml.exists() or not readme.exists():
         return None
@@ -68,6 +78,14 @@ def parse_skill_dir(skill_dir: Path) -> Optional[SkillRecord]:
     last_updated = str(data.get("last_updated") or "")
     tags = _normalize_tags(data.get("tags"))
     content = readme.read_text(encoding="utf-8")
+    examples = _read_text(example)
+
+    # Determine if internal or external based on repo info or default
+    repo_info = data.get("repo", {})
+    github_url = repo_info.get("url", "") if isinstance(repo_info, dict) else ""
+    is_internal = (
+        repo_info.get("internal", True) if isinstance(repo_info, dict) else True
+    )
 
     return SkillRecord(
         skill_id=skill_id,
@@ -82,6 +100,9 @@ def parse_skill_dir(skill_dir: Path) -> Optional[SkillRecord]:
         last_updated=last_updated,
         tags=tags,
         content=content,
+        examples=examples,
+        is_internal=is_internal,
+        github_url=github_url,
         path=str(skill_dir),
     )
 
@@ -113,6 +134,9 @@ def upsert_skill(record: SkillRecord) -> Skill:
     skill.tags = record.tags
     skill.path = record.path
     skill.content = record.content
+    skill.examples = record.examples
+    skill.is_internal = record.is_internal
+    skill.github_url = record.github_url
 
     db.session.commit()
     _update_fts(skill)
@@ -123,8 +147,8 @@ def upsert_skill(record: SkillRecord) -> Skill:
 def _update_fts(skill: Skill) -> None:
     db.session.execute(
         text(
-            "INSERT OR REPLACE INTO skills_fts(rowid, skill_id, skill_name, description, content, tags) "
-            "VALUES ((SELECT id FROM skills WHERE skill_id = :skill_id), :skill_id, :skill_name, :description, :content, :tags)"
+            "INSERT OR REPLACE INTO skills_fts(rowid, skill_id, skill_name, description, content, tags, examples, github_url) "
+            "VALUES ((SELECT id FROM skills WHERE skill_id = :skill_id), :skill_id, :skill_name, :description, :content, :tags, :examples, :github_url)"
         ),
         {
             "skill_id": skill.skill_id,
@@ -132,6 +156,8 @@ def _update_fts(skill: Skill) -> None:
             "description": skill.description,
             "content": skill.content,
             "tags": skill.tags,
+            "examples": skill.examples,
+            "github_url": skill.github_url,
         },
     )
     db.session.commit()
@@ -145,3 +171,83 @@ def index_skills(base_dir: Path) -> List[Skill]:
             continue
         skills.append(upsert_skill(record))
     return skills
+
+
+def refresh_github_metadata(skills: List[Skill]) -> None:
+    repo_map = {}
+    for skill in skills:
+        repo = _extract_github_repo(skill.github_url or "")
+        if not repo:
+            continue
+        repo_map.setdefault(repo, []).append(skill)
+
+    if not repo_map:
+        return
+
+    token = os.environ.get("GITHUB_TOKEN")
+    refresh_hours = int(os.environ.get("GITHUB_REFRESH_HOURS", "6"))
+    now = datetime.utcnow()
+
+    for repo, repo_skills in repo_map.items():
+        if not _repo_needs_refresh(repo_skills, now, refresh_hours):
+            continue
+
+        info = _fetch_github_repo_info(repo, token)
+        if not info:
+            continue
+
+        for skill in repo_skills:
+            skill.github_stars = info.get("stars")
+            skill.github_forks = info.get("forks")
+            skill.github_updated_at = info.get("updated_at")
+            skill.github_last_sync = now.isoformat()
+        db.session.commit()
+
+
+def _repo_needs_refresh(skills: List[Skill], now: datetime, refresh_hours: int) -> bool:
+    threshold = now - timedelta(hours=refresh_hours)
+    for skill in skills:
+        last_sync = skill.github_last_sync
+        if not last_sync:
+            return True
+        try:
+            last_sync_dt = datetime.fromisoformat(last_sync)
+        except ValueError:
+            return True
+        if last_sync_dt < threshold:
+            return True
+    return False
+
+
+def _extract_github_repo(url: str) -> Optional[str]:
+    if not url:
+        return None
+    parsed = urlparse(url)
+    if parsed.netloc not in {"github.com", "www.github.com"}:
+        return None
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) < 2:
+        return None
+    repo = parts[1]
+    if repo.endswith(".git"):
+        repo = repo[:-4]
+    return f"{parts[0]}/{repo}"
+
+
+def _fetch_github_repo_info(repo: str, token: Optional[str]) -> Optional[dict]:
+    api_url = f"https://api.github.com/repos/{repo}"
+    headers = {"User-Agent": "skillshub"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = Request(api_url, headers=headers)
+    try:
+        with urlopen(request, timeout=10) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, TimeoutError, ValueError):
+        return None
+
+    return {
+        "stars": data.get("stargazers_count"),
+        "forks": data.get("forks_count"),
+        "updated_at": data.get("updated_at"),
+    }

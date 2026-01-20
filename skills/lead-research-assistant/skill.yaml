@@ -1,0 +1,23 @@
+skill_name: "Lead Research Assistant"
+skill_id: "lead_research_assistant"
+category: "Business & Marketing"
+status: "Experimental"
+
+description: "Identify and qualify leads with actionable outreach insights."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "business-and-marketing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/lead-research-assistant"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

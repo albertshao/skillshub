@@ -1,0 +1,23 @@
+skill_name: "Canvas Design"
+skill_id: "canvas_design"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Create visual art in PNG and PDF formats using design principles."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/canvas-design"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

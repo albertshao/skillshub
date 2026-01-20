@@ -1,0 +1,23 @@
+skill_name: "Changelog Generator"
+skill_id: "changelog_generator"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Create user-facing changelogs from git commits by transforming technical history into release notes."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/changelog-generator"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

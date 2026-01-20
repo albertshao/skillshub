@@ -1,0 +1,23 @@
+skill_name: "Webapp Testing"
+skill_id: "webapp_testing"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Test local web applications using Playwright for UI verification and debugging."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/webapp-testing"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

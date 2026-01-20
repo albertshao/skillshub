@@ -1,0 +1,23 @@
+skill_name: "Skill Creator"
+skill_id: "skill_creator"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Provide guidance for creating effective Claude skills with workflows and integrations."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/skill-creator"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

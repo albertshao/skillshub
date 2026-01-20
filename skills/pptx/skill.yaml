@@ -1,0 +1,23 @@
+skill_name: "PPTX"
+skill_id: "pptx"
+category: "Document Processing"
+status: "Experimental"
+
+description: "Read, generate, and adjust slide decks, layouts, and templates."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "document-processing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/anthropics/skills/tree/main/skills/pptx"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

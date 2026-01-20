@@ -1,0 +1,23 @@
+skill_name: "DOCX"
+skill_id: "docx"
+category: "Document Processing"
+status: "Experimental"
+
+description: "Create, edit, analyze Word docs with tracked changes, comments, and formatting."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "document-processing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/anthropics/skills/tree/main/skills/docx"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

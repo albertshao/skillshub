@@ -1,52 +1,59 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="flex items-center justify-between">
-  <div>
-    <h1 class="text-2xl font-semibold">{{ skill.skill_name }}</h1>
-    <p class="mt-1 text-sm text-slate-600">{{ skill.description }}</p>
-  </div>
-  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">{{ skill.status }}</span>
-</div>
+<section class="section">
+  <h1 class="page-title">{{ skill.skill_name }}</h1>
+  <p class="page-meta">{{ skill.description }}</p>
 
-<div class="mt-6 grid gap-6 lg:grid-cols-3">
-  <section class="lg:col-span-2">
-    <h2 class="text-lg font-semibold">Overview</h2>
-    <div class="mt-3 space-y-4 text-sm text-slate-700">
-      <div>
-        <h3 class="font-semibold">Inputs</h3>
-        <p>{{ skill.inputs or "None" }}</p>
-      </div>
-      <div>
-        <h3 class="font-semibold">Outputs</h3>
-        <p>{{ skill.outputs or "None" }}</p>
-      </div>
-      <div>
-        <h3 class="font-semibold">Usage Snippet</h3>
-        <pre class="mt-2 whitespace-pre-wrap rounded-md bg-slate-900 p-3 text-xs text-slate-100">skill_id: {{ skill.skill_id }}
+  <div class="stats-bar">
+    <div class="stat"><strong>{{ skill.status }}</strong> status</div>
+    <div class="stat"><strong>{{ skill.category }}</strong> category</div>
+  </div>
+
+  <div class="layout">
+    <section class="panel">
+      <h2 class="panel-title">Inputs</h2>
+      <p class="card-desc">{{ skill.inputs or "None" }}</p>
+
+      <h2 class="panel-title" style="margin-top: 16px;">Outputs</h2>
+      <p class="card-desc">{{ skill.outputs or "None" }}</p>
+
+      <h2 class="panel-title" style="margin-top: 16px;">Usage Snippet</h2>
+      <pre>skill_id: {{ skill.skill_id }}
 version: {{ skill.version or "" }}</pre>
+
+      <h2 class="panel-title" style="margin-top: 16px;">Documentation</h2>
+      {% if skill.content %}
+        <pre>{{ skill.content }}</pre>
+      {% else %}
+        <p class="card-desc">No README content available.</p>
+      {% endif %}
+
+      <h2 class="panel-title" style="margin-top: 16px;">Examples</h2>
+      {% if skill.examples %}
+        <pre>{{ skill.examples }}</pre>
+      {% else %}
+        <p class="card-desc">No examples available.</p>
+      {% endif %}
+    </section>
+
+    <aside class="panel">
+      <h2 class="panel-title">Details</h2>
+      <div class="chips" style="margin-bottom: 12px;">
+        <span class="chip">{{ skill.category }}</span>
+        <span class="chip">{{ skill.status }}</span>
       </div>
-    </div>
-  </section>
-  <aside class="rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm">
-    <h3 class="font-semibold">Details</h3>
-    <dl class="mt-3 space-y-2">
-      <div>
-        <dt class="text-xs uppercase text-slate-500">Category</dt>
-        <dd>{{ skill.category }}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase text-slate-500">Owner Team</dt>
-        <dd>{{ skill.owner_team or "" }}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase text-slate-500">Version</dt>
-        <dd>{{ skill.version or "" }}</dd>
-      </div>
-      <div>
-        <dt class="text-xs uppercase text-slate-500">Last Updated</dt>
-        <dd>{{ skill.last_updated or "" }}</dd>
-      </div>
-    </dl>
-  </aside>
-</div>
+      <p class="card-desc"><strong>Owner Team:</strong> {{ skill.owner_team or "" }}</p>
+      <p class="card-desc"><strong>Version:</strong> {{ skill.version or "" }}</p>
+      <p class="card-desc"><strong>Last Updated:</strong> {{ skill.last_updated or "" }}</p>
+      <p class="card-desc">
+        <strong>Location:</strong>
+        {% if skill.github_url %}
+          <a href="{{ skill.github_url }}" target="_blank" rel="noopener">{{ skill.github_url }}</a>
+        {% else %}
+          N/A
+        {% endif %}
+      </p>
+    </aside>
+  </div>
+</section>
 {% endblock %}

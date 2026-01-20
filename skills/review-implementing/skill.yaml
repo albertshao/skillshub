@@ -1,0 +1,23 @@
+skill_name: "Review Implementing"
+skill_id: "review_implementing"
+category: "Collaboration & Project Management"
+status: "Experimental"
+
+description: "Evaluate implementation plans and align execution with specs."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "collaboration-and-project-management"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/mhattingpete/claude-skills-marketplace/tree/main/engineering-workflow-plugin/skills/review-implementing"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

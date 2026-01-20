@@ -1,0 +1,23 @@
+skill_name: "D3.js Visualization"
+skill_id: "d3js_visualization"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Produce D3 charts and interactive data visualizations."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/chrisvoncsefalvay/claude-d3js-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

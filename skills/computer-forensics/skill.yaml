@@ -1,0 +1,23 @@
+skill_name: "Computer Forensics"
+skill_id: "computer_forensics"
+category: "Security & Systems"
+status: "Experimental"
+
+description: "Analyze digital evidence for forensic investigations."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "security-and-systems"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/mhattingpete/claude-skills-marketplace/tree/main/computer-forensics-skills/skills/computer-forensics"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

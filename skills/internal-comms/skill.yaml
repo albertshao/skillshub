@@ -1,0 +1,23 @@
+skill_name: "Internal Comms"
+skill_id: "internal_comms"
+category: "Business & Marketing"
+status: "Experimental"
+
+description: "Draft internal communications including updates, newsletters, and FAQs."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "business-and-marketing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/internal-comms"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

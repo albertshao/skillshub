@@ -1,0 +1,23 @@
+skill_name: "Test Fixing"
+skill_id: "test_fixing"
+category: "Collaboration & Project Management"
+status: "Experimental"
+
+description: "Detect failing tests and propose fixes."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "collaboration-and-project-management"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/mhattingpete/claude-skills-marketplace/tree/main/engineering-workflow-plugin/skills/test-fixing"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

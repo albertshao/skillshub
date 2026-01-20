@@ -1,0 +1,23 @@
+skill_name: "Software Architecture"
+skill_id: "software_architecture"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Implement design patterns, Clean Architecture, and SOLID best practices."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/ddd/skills/software-architecture"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

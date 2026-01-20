@@ -1,0 +1,23 @@
+skill_name: "Using Git Worktrees"
+skill_id: "using_git_worktrees"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Create isolated git worktrees with smart directory selection and safety checks."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

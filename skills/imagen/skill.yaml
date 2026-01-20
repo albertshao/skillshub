@@ -1,0 +1,23 @@
+skill_name: "Imagen"
+skill_id: "imagen"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Generate images using the Gemini image generation API for mockups and assets."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/sanjay3290/ai-skills/tree/main/skills/imagen"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

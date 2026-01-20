@@ -1,0 +1,23 @@
+skill_name: "Tapestry"
+skill_id: "tapestry"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Interlink and summarize related documents into knowledge networks."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/michalparkola/tapestry-skills-for-claude-code/tree/main/tapestry"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

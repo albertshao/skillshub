@@ -1,0 +1,23 @@
+skill_name: "Video Downloader"
+skill_id: "video_downloader"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Download videos for offline viewing, editing, or archival."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/video-downloader"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

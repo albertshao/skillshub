@@ -1,0 +1,23 @@
+skill_name: "Ship Learn Next"
+skill_id: "ship_learn_next"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Iterate on what to build or learn next using feedback loops."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/michalparkola/tapestry-skills-for-claude-code/tree/main/ship-learn-next"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

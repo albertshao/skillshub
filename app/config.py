@@ -8,3 +8,5 @@ class Config:
     DB_PATH = Path(os.environ.get("SKILLSHUB_DB_PATH", DATA_DIR / "skillshub.db"))
     SKILLS_DIR = Path(os.environ.get("SKILLSHUB_SKILLS_DIR", BASE_DIR / "skills"))
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev")
+    SQLALCHEMY_DATABASE_URI = f"sqlite:///{DB_PATH}"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False

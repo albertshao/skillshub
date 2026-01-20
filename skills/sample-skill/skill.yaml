@@ -18,5 +18,9 @@ tags:
 owner:
   team: AI Platform
 
+repo:
+  url: https://github.com/albertshao/skillshub.git
+  internal: true
+
 version: 1.0.0
 last_updated: 2026-01-18

@@ -1,0 +1,23 @@
+skill_name: "iOS Simulator"
+skill_id: "ios_simulator"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Interact with iOS Simulator for testing and debugging iOS applications."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/conorluddy/ios-simulator-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

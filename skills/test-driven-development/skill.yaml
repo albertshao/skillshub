@@ -1,0 +1,23 @@
+skill_name: "Test-Driven Development"
+skill_id: "test_driven_development"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Plan and implement features using a test-first workflow."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/obra/superpowers/tree/main/skills/test-driven-development"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

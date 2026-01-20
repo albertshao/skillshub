@@ -1,0 +1,23 @@
+skill_name: "AWS Skills"
+skill_id: "aws_skills"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Guide AWS development with CDK best practices, cost optimization, and serverless patterns."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/zxkane/aws-skills"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

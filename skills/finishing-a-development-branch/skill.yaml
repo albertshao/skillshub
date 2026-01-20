@@ -1,0 +1,23 @@
+skill_name: "Finishing a Development Branch"
+skill_id: "finishing_a_development_branch"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Guide completion of development work with clear options and a controlled workflow."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

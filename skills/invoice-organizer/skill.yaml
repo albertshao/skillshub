@@ -1,0 +1,23 @@
+skill_name: "Invoice Organizer"
+skill_id: "invoice_organizer"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Organize invoices and receipts with consistent renaming for tax prep."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/invoice-organizer"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

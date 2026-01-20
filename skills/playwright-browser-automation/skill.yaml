@@ -1,0 +1,23 @@
+skill_name: "Playwright Browser Automation"
+skill_id: "playwright_browser_automation"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Run Playwright automation for testing and validating web applications."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/lackeyjb/playwright-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

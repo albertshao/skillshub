@@ -1,0 +1,23 @@
+skill_name: "Raffle Winner Picker"
+skill_id: "raffle_winner_picker"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Randomly select winners from lists or spreadsheets with secure randomness."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/raffle-winner-picker"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

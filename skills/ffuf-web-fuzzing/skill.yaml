@@ -1,0 +1,23 @@
+skill_name: "FFUF Web Fuzzing"
+skill_id: "ffuf_web_fuzzing"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Integrate the ffuf web fuzzer to run fuzzing tasks and analyze vulnerability results."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/jthack/ffuf_claude_skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

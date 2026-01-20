@@ -1,0 +1,23 @@
+skill_name: "Artifacts Builder"
+skill_id: "artifacts_builder"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Create elaborate, multi-component Claude.ai HTML artifacts using modern frontend web technologies."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -1,0 +1,23 @@
+skill_name: "Slack GIF Creator"
+skill_id: "slack_gif_creator"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Create animated GIFs optimized for Slack with size validators."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/slack-gif-creator"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

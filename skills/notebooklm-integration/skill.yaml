@@ -1,0 +1,23 @@
+skill_name: "NotebookLM Integration"
+skill_id: "notebooklm_integration"
+category: "Communication & Writing"
+status: "Experimental"
+
+description: "Chat with NotebookLM for source-grounded answers from uploaded documents."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "communication-and-writing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/PleasePrompto/notebooklm-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

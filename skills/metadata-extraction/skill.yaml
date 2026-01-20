@@ -1,0 +1,23 @@
+skill_name: "Metadata Extraction"
+skill_id: "metadata_extraction"
+category: "Security & Systems"
+status: "Experimental"
+
+description: "Extract and analyze file metadata for forensic use."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "security-and-systems"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/mhattingpete/claude-skills-marketplace/tree/main/computer-forensics-skills/skills/metadata-extraction"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

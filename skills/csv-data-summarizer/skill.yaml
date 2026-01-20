@@ -1,0 +1,23 @@
+skill_name: "CSV Data Summarizer"
+skill_id: "csv_data_summarizer"
+category: "Data & Analysis"
+status: "Experimental"
+
+description: "Analyze CSV files and generate insights with visual summaries."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "data-and-analysis"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/coffeefuelbump/csv-data-summarizer-claude-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

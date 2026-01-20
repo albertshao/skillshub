@@ -1,0 +1,23 @@
+skill_name: "Skill Seekers"
+skill_id: "skill_seekers"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Convert documentation websites into Claude skills in minutes."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/yusufkaraaslan/Skill_Seekers"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

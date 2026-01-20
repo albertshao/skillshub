@@ -1,0 +1,23 @@
+skill_name: "n8n Skills"
+skill_id: "n8n_skills"
+category: "Productivity & Organization"
+status: "Experimental"
+
+description: "Operate and understand n8n workflows."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "productivity-and-organization"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/haunchen/n8n-skills"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

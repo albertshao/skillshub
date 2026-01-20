@@ -1,0 +1,23 @@
+skill_name: "Content Research Writer"
+skill_id: "content_research_writer"
+category: "Communication & Writing"
+status: "Experimental"
+
+description: "Research and improve content with citations, hooks, and structured feedback."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "communication-and-writing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/content-research-writer"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

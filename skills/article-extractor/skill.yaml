@@ -1,0 +1,23 @@
+skill_name: "Article Extractor"
+skill_id: "article_extractor"
+category: "Communication & Writing"
+status: "Experimental"
+
+description: "Extract full article text and metadata from web pages."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "communication-and-writing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/michalparkola/tapestry-skills-for-claude-code/tree/main/article-extractor"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -1,0 +1,23 @@
+skill_name: "Reddit Fetch"
+skill_id: "reddit_fetch"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Fetch Reddit content via Gemini CLI when WebFetch is blocked or returns 403 errors."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ykdojo/claude-code-tips/tree/main/skills/reddit-fetch"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -1,0 +1,23 @@
+skill_name: "Subagent-Driven Development"
+skill_id: "subagent_driven_development"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Dispatch subagents with code review checkpoints for controlled development."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/sadd/skills/subagent-driven-development"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

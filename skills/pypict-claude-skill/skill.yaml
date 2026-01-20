@@ -1,0 +1,23 @@
+skill_name: "PICT Test Design"
+skill_id: "pypict_claude_skill"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Design test cases using PICT to generate optimized pairwise test suites."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/omkamal/pypict-claude-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -1,0 +1,23 @@
+skill_name: "Markdown to EPUB Converter"
+skill_id: "markdown_to_epub_converter"
+category: "Document Processing"
+status: "Experimental"
+
+description: "Convert markdown documents and chat summaries into professional EPUB ebook files."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "document-processing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/smerchek/claude-epub-skill"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

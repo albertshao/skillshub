@@ -1,0 +1,23 @@
+skill_name: "Prompt Engineering"
+skill_id: "prompt_engineering"
+category: "Development & Code Tools"
+status: "Experimental"
+
+description: "Teach prompt engineering techniques and Anthropic best practices."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "development-and-code-tools"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/customaize-agent/skills/prompt-engineering"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

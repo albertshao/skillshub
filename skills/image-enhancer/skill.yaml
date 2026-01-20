@@ -1,0 +1,23 @@
+skill_name: "Image Enhancer"
+skill_id: "image_enhancer"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Improve image clarity, resolution, and sharpness for professional outputs."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/ComposioHQ/awesome-claude-skills/tree/main/image-enhancer"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

@@ -1,0 +1,23 @@
+skill_name: "Brainstorming"
+skill_id: "brainstorming"
+category: "Communication & Writing"
+status: "Experimental"
+
+description: "Turn rough ideas into structured designs with guided questioning."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "communication-and-writing"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/obra/superpowers/tree/main/skills/brainstorming"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01

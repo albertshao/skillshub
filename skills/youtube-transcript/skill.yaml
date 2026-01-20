@@ -1,0 +1,23 @@
+skill_name: "YouTube Transcript"
+skill_id: "youtube_transcript"
+category: "Creative & Media"
+status: "Experimental"
+
+description: "Fetch YouTube transcripts and prepare summaries."
+inputs:
+  - "Task request"
+outputs:
+  - "Completed output"
+
+tags:
+  - "creative-and-media"
+
+owner:
+  team: "ComposioHQ"
+
+repo:
+  url: "https://github.com/michalparkola/tapestry-skills-for-claude-code/tree/main/youtube-transcript"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-01
