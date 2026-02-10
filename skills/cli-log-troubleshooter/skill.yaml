@@ -1,0 +1,24 @@
+skill_name: "CLI Log Troubleshooter"
+skill_id: "cli_log_troubleshooter"
+category: "Security & Systems"
+status: "Production"
+
+description: "Use CLI and shell scripts to triage logs, extract errors, and suggest fixes."
+inputs:
+  - "Task request"
+outputs:
+  - "Troubleshooting report"
+
+tags:
+  - "script-backed"
+  - "cli"
+
+owner:
+  team: "Skills Lab"
+
+repo:
+  url: "https://github.com/example-org/cli-log-troubleshooter"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-09

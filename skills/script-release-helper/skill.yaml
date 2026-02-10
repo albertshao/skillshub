@@ -1,0 +1,24 @@
+skill_name: "Script Release Helper"
+skill_id: "script_release_helper"
+category: "Development & Code Tools"
+status: "Production"
+
+description: "Run script-based release checks and prepare changelog snippets from shell output."
+inputs:
+  - "Task request"
+outputs:
+  - "Release checklist"
+
+tags:
+  - "script-backed"
+  - "release"
+
+owner:
+  team: "Skills Lab"
+
+repo:
+  url: "https://github.com/example-org/script-release-helper"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-09

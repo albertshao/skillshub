@@ -1,0 +1,24 @@
+skill_name: "MCP API Orchestrator"
+skill_id: "mcp_api_orchestrator"
+category: "Development & Code Tools"
+status: "Production"
+
+description: "MCP-integrated skill to orchestrate API tools through Model Context Protocol endpoints."
+inputs:
+  - "Task request"
+outputs:
+  - "Tool execution plan"
+
+tags:
+  - "mcp-integrated"
+  - "api"
+
+owner:
+  team: "Skills Lab"
+
+repo:
+  url: "https://github.com/example-org/mcp-api-orchestrator"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-09

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h1 class="page-title">Add Skill</h1>
+  <p class="page-meta">Create a new local skill package under the configured skills directory.</p>
+
+  <div class="panel" style="margin-top: 14px;">
+    {% if error_message %}
+      <div style="margin-bottom: 12px; border: 1px solid rgba(215, 25, 32, 0.35); background: rgba(215, 25, 32, 0.08); color: #9e1418; padding: 10px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('main.submit_skill') }}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Skill Name
+        <input name="skill_name" required value="{{ form_data.skill_name }}" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Skill ID
+        <input name="skill_id" value="{{ form_data.skill_id }}" placeholder="example: script_release_helper" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Category
+        <input name="category" required value="{{ form_data.category }}" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Status
+        <select name="status" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px; background: var(--surface);">
+          {% for status_option in ["Draft", "Experimental", "Pilot", "Production", "Deprecated"] %}
+            <option value="{{ status_option }}" {{ 'selected' if form_data.status == status_option else '' }}>{{ status_option }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Owner Team
+        <input name="owner_team" value="{{ form_data.owner_team }}" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Version
+        <input name="version" value="{{ form_data.version }}" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        Last Updated
+        <input type="date" name="last_updated" value="{{ form_data.last_updated }}" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600;">
+        GitHub URL
+        <input name="github_url" value="{{ form_data.github_url }}" placeholder="https://github.com/org/repo" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600; grid-column: 1 / span 2;">
+        Description
+        <textarea name="description" required rows="3" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px; resize: vertical;">{{ form_data.description }}</textarea>
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600; grid-column: 1 / span 2;">
+        Tags (comma separated)
+        <input name="tags" value="{{ form_data.tags }}" placeholder="script-backed, mcp-integrated, release" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px;" />
+      </label>
+
+      <label style="display: grid; gap: 6px; font-size: 12px; font-weight: 600; grid-column: 1 / span 2;">
+        README Content (optional)
+        <textarea name="readme" rows="6" style="border: 1px solid var(--line); border-radius: 4px; padding: 9px 10px; font-size: 13px; resize: vertical;">{{ form_data.readme }}</textarea>
+      </label>
+
+      <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; grid-column: 1 / span 2;">
+        <input type="checkbox" name="is_internal" {{ 'checked' if form_data.is_internal else '' }} />
+        Internal Skill
+      </label>
+
+      <div style="grid-column: 1 / span 2; display: flex; gap: 10px; justify-content: flex-end;">
+        <a href="{{ url_for('main.catalog') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Create Skill</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

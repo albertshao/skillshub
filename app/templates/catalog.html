@@ -1,117 +1,106 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="section">
-  <!-- Hero Section -->
-  <div class="hero-section">
-    <div class="hero-content">
-      <h1 class="hero-title">HSBC Internal SKills Hub</h1>
-      <p class="hero-subtitle">Discover and leverage AI agent skills across the organization</p>
+<section class="marketplace-shell">
+  <header class="marketplace-header">
+    <h1 class="marketplace-title">Skills Marketplace</h1>
+    <p class="marketplace-subtitle">Find awesome skill servers within HSBC</p>
+  </header>
 
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 7h-9M14 17H5M17 12H3M21 12h-4"/>
-          </svg>
-          <div>
-            <div class="hero-stat-value">{{ stats.total }}</div>
-            <div class="hero-stat-label">Total Skills</div>
-          </div>
-        </div>
+  <div class="marketplace-layout">
+    <aside class="marketplace-sidebar">
+      <h2 class="sidebar-title">Skill Server Filter</h2>
 
-        <div class="hero-stat">
-          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 6v6l4 2"/>
-          </svg>
-          <div>
-            <div class="hero-stat-value">{{ stats.internal }}</div>
-            <div class="hero-stat-label">Internal</div>
-          </div>
-        </div>
-
-        <div class="hero-stat">
-          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
-          </svg>
-          <div>
-            <div class="hero-stat-value">{{ stats.external }}</div>
-            <div class="hero-stat-label">External</div>
-          </div>
-        </div>
-
-        <div class="hero-stat">
-          <svg class="hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <div>
-            <div class="hero-stat-value">{{ stats.downloads }}</div>
-            <div class="hero-stat-label">Downloads</div>
-          </div>
+      <div class="filter-group">
+        <h3 class="filter-heading">Status</h3>
+        <div class="filter-pills">
+          <span class="filter-pill">Available</span>
+          <span class="filter-pill">Under Review</span>
+          <span class="filter-pill">Deprecated</span>
+          <span class="filter-pill">Retired</span>
         </div>
       </div>
 
-    </div>
-  </div>
+      <div class="filter-group">
+        <h3 class="filter-heading">Visibility</h3>
+        <div class="filter-list">
+          <span>Internal <strong>{{ stats.internal }}</strong></span>
+          <span>External <strong>{{ stats.external }}</strong></span>
+        </div>
+      </div>
 
-  <div class="search-panel">
-    <div class="search-actions">
-      <form action="{{ url_for('main.search') }}" method="get" class="search-form">
-        <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search skills, categories, tags" />
-        <button class="btn btn-primary" type="submit">Search</button>
-      </form>
-      <form action="{{ url_for('main.admin_sync') }}" method="post" style="margin: 0;">
-        <button class="btn btn-secondary" type="submit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; margin-right: 6px;">
-            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
-          </svg>
-          Sync Skills
-        </button>
-      </form>
-    </div>
-    <div class="category-row">
-      <span class="category-label">Categories</span>
-      <div class="category-chips">
-        <a class="chip" href="{{ url_for('main.catalog') }}">All</a>
-        {% for category, count in top_categories %}
-          <a class="chip" href="{{ url_for('main.category_view', category=category) }}">
-            {{ category }}
-            <span class="chip-count">{{ count }}</span>
+      <div class="filter-group">
+        <h3 class="filter-heading">Categories</h3>
+        <div class="filter-links">
+          <a class="side-link {{ '' if active_category else 'active' }}" href="{{ catalog_url(label=active_label) }}">
+            All Skills
+            <span>{{ stats.total }}</span>
           </a>
-        {% else %}
-          <span class="page-meta">No categories yet.</span>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-
-  <div class="skills-section">
-    <div class="skills-header">
-      <h2 class="section-title">Skills Catalog</h2>
-      <span class="skills-meta">Showing {{ start }}–{{ end }} of {{ stats.total }} skills</span>
-    </div>
-    <div class="card-grid" id="skills-grid">
-      {% for skill in skills %}
-        <div class="skill-card-wrapper" data-category="{{ skill.category }}">
-          {% include "partials/skill_card.html" %}
+          {% for category, count in top_categories %}
+            <a class="side-link {{ 'active' if active_category == category else '' }}" href="{{ catalog_url(label=active_label, category=category) }}">
+              {{ category }}
+              <span>{{ count }}</span>
+            </a>
+          {% else %}
+            <span class="page-meta">No categories yet.</span>
+          {% endfor %}
         </div>
+      </div>
+
+      <div class="filter-group">
+        <h3 class="filter-heading">Labels</h3>
+        <div class="filter-links">
+          <a class="side-link {{ '' if active_label else 'active' }}" href="{{ catalog_url(category=active_category) }}">
+            All Labels
+            <span>{{ stats.total }}</span>
+          </a>
+          {% for label_filter in label_filters %}
+            <a class="side-link {{ 'active' if active_label == label_filter.key else '' }}" href="{{ catalog_url(label=label_filter.key, category=active_category) }}">
+              {{ label_filter.name }}
+              <span>{{ label_filter.count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+
+    <div class="marketplace-main">
+      <div class="results-toolbar">
+        <form action="{{ url_for('main.search') }}" method="get" class="search-form">
+          <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search by skill name" />
+          <button type="submit">Search</button>
+        </form>
+
+        <a href="{{ url_for('main.submit_skill') }}" class="btn btn-primary toolbar-action">Add Skills</a>
+      </div>
+
+      <p class="results-meta">
+        Showing {{ start }}-{{ end }} of {{ stats.total }} skills
+        {% if active_label %} | Label: {{ active_label | replace('-', ' ') | title }}{% endif %}
+        {% if active_category %} | Category: {{ active_category }}{% endif %}
+      </p>
+
+      <div class="card-grid marketplace-grid" id="skills-grid">
+        {% for skill in skills %}
+          <div class="skill-card-wrapper" data-category="{{ skill.category }}">
+            {% include "partials/skill_card.html" %}
+          </div>
         {% else %}
-          <p class="page-meta">No skills indexed yet. Use Sync to pull from the local skills directory.</p>
+          <p class="empty-state">No skills indexed yet. Use Sync to pull from the local skills directory.</p>
         {% endfor %}
       </div>
+
       {% if total_pages > 1 %}
         <div class="pagination">
-          <a class="page-btn" href="{{ url_for('main.catalog', page=page-1, per_page=per_page) }}" aria-disabled="{{ 'true' if page <= 1 else 'false' }}">Prev</a>
+          <a class="page-btn" href="{{ catalog_url(page=page-1, per_page=per_page, label=active_label, category=active_category) }}" aria-disabled="{{ 'true' if page <= 1 else 'false' }}">Prev</a>
           {% set start_page = 1 if page - 2 < 1 else page - 2 %}
           {% set end_page = total_pages if page + 2 > total_pages else page + 2 %}
           {% for page_num in range(start_page, end_page + 1) %}
-            <a class="page-btn {{ 'active' if page_num == page else '' }}" href="{{ url_for('main.catalog', page=page_num, per_page=per_page) }}">{{ page_num }}</a>
+            <a class="page-btn {{ 'active' if page_num == page else '' }}" href="{{ catalog_url(page=page_num, per_page=per_page, label=active_label, category=active_category) }}">{{ page_num }}</a>
           {% endfor %}
-          <a class="page-btn" href="{{ url_for('main.catalog', page=page+1, per_page=per_page) }}" aria-disabled="{{ 'true' if page >= total_pages else 'false' }}">Next</a>
+          <a class="page-btn" href="{{ catalog_url(page=page+1, per_page=per_page, label=active_label, category=active_category) }}" aria-disabled="{{ 'true' if page >= total_pages else 'false' }}">Next</a>
         </div>
       {% endif %}
+    </div>
   </div>
 </section>
 {% endblock %}

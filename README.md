@@ -1,6 +1,6 @@
-# Skillshub
+# Skills Marketplace
 
-Skillshub is a lightweight Flask application for cataloging and browsing Claude skills. It indexes local skill folders into a searchable SQLite database and surfaces key metadata (category, internal/external, GitHub source, and stars) in a clean web UI.
+Skills Marketplace is a lightweight Flask application for cataloging and browsing Claude skills. It indexes local skill folders into a searchable SQLite database and surfaces key metadata (category, internal/external, GitHub source, and stars) in a clean web UI.
 
 ## Features
 - Local skill indexing from `skills/` (YAML + README + examples).

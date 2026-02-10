@@ -1,0 +1,24 @@
+skill_name: "MCP Workflow Router"
+skill_id: "mcp_workflow_router"
+category: "Collaboration & Project Management"
+status: "Production"
+
+description: "Route tasks to MCP servers and coordinate multi-step workflow execution."
+inputs:
+  - "Task request"
+outputs:
+  - "Workflow routing map"
+
+tags:
+  - "mcp-integrated"
+  - "workflow"
+
+owner:
+  team: "Skills Lab"
+
+repo:
+  url: "https://github.com/example-org/mcp-workflow-router"
+  internal: false
+
+version: 1.0.0
+last_updated: 2026-02-09

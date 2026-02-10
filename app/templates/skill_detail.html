@@ -5,7 +5,7 @@
   <p class="page-meta">{{ skill.description }}</p>
 
   <div class="stats-bar">
-    <div class="stat"><strong>{{ skill.status }}</strong> status</div>
+    <div class="stat"><strong>{{ skill.status | replace('Experimental', 'Active') }}</strong> status</div>
     <div class="stat"><strong>{{ skill.category }}</strong> category</div>
   </div>
 
@@ -40,7 +40,7 @@ version: {{ skill.version or "" }}</pre>
       <h2 class="panel-title">Details</h2>
       <div class="chips" style="margin-bottom: 12px;">
         <span class="chip">{{ skill.category }}</span>
-        <span class="chip">{{ skill.status }}</span>
+        <span class="chip">{{ skill.status | replace('Experimental', 'Active') }}</span>
       </div>
       <p class="card-desc"><strong>Owner Team:</strong> {{ skill.owner_team or "" }}</p>
       <p class="card-desc"><strong>Version:</strong> {{ skill.version or "" }}</p>
